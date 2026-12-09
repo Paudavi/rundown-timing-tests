@@ -24,11 +24,44 @@ export function parseDuration(input: string): number {
 }
 
 export function formatDuration(totalSec: number): string {
-    const minutes = Math.floor(totalSec/60);
+    const minutes = Math.floor(totalSec / 60);
     const seconds = totalSec % 60;
-    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2,"0")}`;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
 export function totalDuration(items: Item[]): number {
-    return items.filter((i) => !i.floated).reduce((sum,i) => sum + i.durationSec, 0);
+    return items.filter((i) => !i.floated).reduce((sum, i) => sum + i.durationSec, 0);
+}
+
+// Clock times as "HH:MM:SS" on the same day
+export function parseClock(input: string): number {
+    const match = /^(\d{2}):(\d{2}):(\d{2})$/.exec(input);
+    if (!match) throw new Error(`Invalid click time "${input}", Use HH:MM:SS.`);
+    return Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3])
+}
+
+export function formatClock(totalSec: number): string {
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    return [h, m, s].map((n) => String(n).padStart(2, "0")).join(":");
+}
+
+export type OverUnderStatus = "over" | "under" | "exact";
+
+export interface OverUnder {
+    seconds: number,
+    status: OverUnderStatus,
+    color: "red" | "green" | "neutral";
+}
+
+// SPEC-2: over/under = (hard out - on air start) - total. Red when over, green when under.
+// Assumption: exactly on time is "exact" and neutral, the spec does not say.
+
+export function overUnder(items: Item[], onAirStart: string, hardOut: string): OverUnder {
+    const available = parseClock(hardOut) - parseClock(onAirStart);
+    const diff = available - totalDuration(items);
+    if (diff < 0) return { seconds: -diff, status: "over", color: "red" };
+    if (diff > 0) return { seconds: diff, status: "under", color: "green" };
+    return { seconds: 0, status: "exact", color: "neutral" };
 }

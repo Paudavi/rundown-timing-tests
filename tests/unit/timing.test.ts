@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { InvalidDurationError, Item, parseDuration, totalDuration } from "../../src/timing";
+import { InvalidDurationError, Item, overUnder, parseDuration, totalDuration } from "../../src/timing";
 
 const item = (id: string, duration: string, floated = false): Item => ({
     id,
@@ -34,5 +34,29 @@ describe("SPEC-1 total planned duration", () => {
 
     it("is 0 when every item is floated", () => {
         expect(totalDuration([item("a", "10:00", true)])).toBe(0);
+    });
+});
+
+describe("SPEC-2 over/under", () => {
+    const show = { start: "18:00:00", hardOut: "18:30:00" }; // 30:00 available
+
+    it("is exact and neutral when the total matches the available time", () => {
+        const items = [item("a", "10:00"), item("b", "10:00"), item("c", "10:00")];
+        expect(overUnder(items, show.start, show.hardOut)).toEqual({ seconds: 0, status: "exact", color: "neutral" });
+    });
+
+    it("is over and red when the total is 1 second too long", () => {
+        const items = [item("a", "10:01"), item("b", "10:00"), item("c", "10:00")];
+        expect(overUnder(items, show.start, show.hardOut)).toEqual({ seconds: 1, status: "over", color: "red" });
+    });
+
+    it("is under and green when the total is 1 second short", () => {
+        const items = [item("a", "09:59"), item("b", "10:00"), item("c", "10:00")];
+        expect(overUnder(items, show.start, show.hardOut)).toEqual({ seconds: 1, status: "under", color: "green" });
+    });
+
+    it("goes back under when an item is floated", () => {
+        const items = [item("a", "10:00"), item("b", "10:00", true), item("c", "10:45")];
+        expect(overUnder(items, show.start, show.hardOut)).toEqual({ seconds: 555, status: "under", color: "green" });
     });
 });
