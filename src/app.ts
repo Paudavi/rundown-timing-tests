@@ -27,9 +27,11 @@ export function createApp() {
             const ou = overUnder(parsed, onAirStart, hardOut);
             return res.json({
                 total: formatDuration(totalDuration(parsed)),
-                overUnder: { value: formatDuration(ou.seconds) },
-                status: ou.status,
-                color: ou.color
+                overUnder: {
+                    value: formatDuration(ou.seconds),
+                    status: ou.status, color: ou.color
+                },
+                backTimes: backTimes(parsed, hardOut),
             });
         } catch (err) {
             if (err instanceof InvalidDurationError) {
