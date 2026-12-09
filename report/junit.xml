@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="24" failures="0" errors="0" time="0.026027791">
+    <testsuite name="tests/api/timing.api.test.ts" timestamp="2026-12-09T18:39:09.433Z" hostname="Matiass-MacBook-Air.local" tests="3" failures="0" errors="0" skipped="0" time="0.022901833">
+        <testcase classname="tests/api/timing.api.test.ts" name="POST /timing &gt; returns total, over/under and back-times for a valid rundown" time="0.020100708">
+        </testcase>
+        <testcase classname="tests/api/timing.api.test.ts" name="POST /timing &gt; rejects and invalid duration with an error that names the value" time="0.001468292">
+        </testcase>
+        <testcase classname="tests/api/timing.api.test.ts" name="POST /timing &gt; rejects a request without items" time="0.000846">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/timing.test.ts" timestamp="2026-12-09T18:39:09.433Z" hostname="Matiass-MacBook-Air.local" tests="21" failures="0" errors="0" skipped="0" time="0.003125958">
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; accepts 01:30" time="0.000599208">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; accepts 1:30" time="0.000076667">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; accepts 00:00" time="0.00004775">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; accepts 59:59" time="0.000039291">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;90&quot;" time="0.000223333">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;60:00&quot;" time="0.000071125">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;1:5&quot;" time="0.000067791">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;1:60&quot;" time="0.000030792">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;01:30:00&quot;" time="0.000061083">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;-1:30&quot;" time="0.000064833">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;abc&quot;" time="0.000062291">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-4 duration input &gt; rejects &quot;&quot;" time="0.000033042">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-1 total planned duration &gt; adds up the durations of all items" time="0.0000715">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-1 total planned duration &gt; leaves floated items out of the total" time="0.000041333">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-1 total planned duration &gt; is 0 when every item is floated" time="0.000035833">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-2 over/under &gt; is exact and neutral when the total matches the available time" time="0.000319125">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-2 over/under &gt; is over and red when the total is 1 second too long" time="0.000053333">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-2 over/under &gt; is under and green when the total is 1 second short" time="0.000063042">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-2 over/under &gt; goes back under when an item is floated" time="0.0000395">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-3 back-time &gt; counts back from the hard out using each item and the items after it" time="0.000104292">
+        </testcase>
+        <testcase classname="tests/unit/timing.test.ts" name="SPEC-3 back-time &gt; gives floated items no back-time and leaves them out of the others" time="0.000326083">
+        </testcase>
+    </testsuite>
+</testsuites>
