@@ -55,13 +55,30 @@ export interface OverUnder {
     color: "red" | "green" | "neutral";
 }
 
-// SPEC-2: over/under = (hard out - on air start) - total. Red when over, green when under.
-// Assumption: exactly on time is "exact" and neutral, the spec does not say.
-
+// SPEC-2: over/under = (hard out - on air start) - total. Red when over, green when under
+// Assumption: exactly on time is "exact" and neutral, the spec does not say
 export function overUnder(items: Item[], onAirStart: string, hardOut: string): OverUnder {
     const available = parseClock(hardOut) - parseClock(onAirStart);
     const diff = available - totalDuration(items);
     if (diff < 0) return { seconds: -diff, status: "over", color: "red" };
     if (diff > 0) return { seconds: diff, status: "under", color: "green" };
     return { seconds: 0, status: "exact", color: "neutral" };
+}
+
+// SPEC-3: back-time = hard out - (own duration + durations of all non-floated items after it)
+// Floated items get no back-time (they are excluded from timing)
+export function backTimes(items: Item[], hardOut: string): Array<{ id: string; backTime: string | null }> {
+    const out = parseClock(hardOut);
+    let remaining = 0;
+    const result: Array<{ id: string; backTime: string | null }> = [];
+    for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        if (item.floated) {
+            result.unshift({ id: item.id, backTime: null });
+            continue;
+        }
+        remaining += item.durationSec;
+        result.unshift({ id: item.id, backTime: formatClock(out - remaining) });
+    }
+    return result;
 }

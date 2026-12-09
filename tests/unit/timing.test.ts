@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { InvalidDurationError, Item, overUnder, parseDuration, totalDuration } from "../../src/timing";
+import { backTimes, InvalidDurationError, Item, overUnder, parseDuration, totalDuration } from "../../src/timing";
 
 const item = (id: string, duration: string, floated = false): Item => ({
     id,
@@ -58,5 +58,25 @@ describe("SPEC-2 over/under", () => {
     it("goes back under when an item is floated", () => {
         const items = [item("a", "10:00"), item("b", "10:00", true), item("c", "10:45")];
         expect(overUnder(items, show.start, show.hardOut)).toEqual({ seconds: 555, status: "under", color: "green" });
+    });
+});
+
+describe("SPEC-3 back-time", () => {
+    it("counts back from the hard out using each item and the items after it", () => {
+        const items = [item("a", "10:00"), item("b", "10:00"), item("c", "10:00")];
+        expect(backTimes(items, "18:30:00")).toEqual([
+            { id: "a", backTime: "18:00:00" },
+            { id: "b", backTime: "18:10:00" },
+            { id: "c", backTime: "18:20:00" },
+        ]);
+    });
+
+    it("gives floated items no back-time and leaves them out of the others", () => {
+        const items = [item("a", "10:00"), item("b", "05:00", true), item("c", "10:00")];
+        expect(backTimes(items, "18:30:00")).toEqual([
+            { id: "a", backTime: "18:10:00" },
+            { id: "b", backTime: null },
+            { id: "c", backTime: "18:20:00" },
+        ]);
     });
 });
