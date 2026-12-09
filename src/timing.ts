@@ -28,3 +28,7 @@ export function formatDuration(totalSec: number): string {
     const seconds = totalSec % 60;
     return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2,"0")}`;
 }
+
+export function totalDuration(items: Item[]): number {
+    return items.filter((i) => !i.floated).reduce((sum,i) => sum + i.durationSec, 0);
+}
